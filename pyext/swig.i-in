@@ -8,3 +8,5 @@ IMP_SWIG_OBJECT(IMP::bayesianem, GaussianEMRestraint, GaussianEMRestraints);
 //%include "IMP/example/ExampleRestraint.h"
 %include "IMP/bayesianem/GaussianEMRestraint.h"
 %include "IMP/bayesianem/utilities.h"
+
+%include "IMP_bayesianem.jax.i"

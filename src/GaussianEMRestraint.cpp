@@ -109,6 +109,16 @@ void GaussianEMRestraint::compute_initial_scores() {
   // std::cout<<"init dd: "<<dd_score_<<" init mm "<<self_mm_score_<<std::endl;
 }
 
+Floats GaussianEMRestraint::get_density_self_scores() const {
+  Floats ret;
+  ret.reserve(density_ps_.size());
+  for (ParticleIndexes::const_iterator it = density_ps_.begin();
+       it != density_ps_.end(); ++it) {
+    ret.push_back(map_score_dd_.find(*it)->second);
+  }
+  return ret;
+}
+
 double
 GaussianEMRestraint::unprotected_evaluate(DerivativeAccumulator *accum) const {
   // score is the square difference between two GMMs

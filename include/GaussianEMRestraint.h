@@ -131,7 +131,42 @@ class IMPBAYESIANEMEXPORT GaussianEMRestraint : public Restraint
   void set_slope(Float s){slope_=s;}
 
   //! Get restraint slope
-  Float get_slope(){return slope_;}
+  Float get_slope() const {return slope_;}
+
+  //! Get the particles for the model GMM
+  ParticleIndexes get_model_particle_indexes() const { return model_ps_; }
+
+  //! Get the particles for the density GMM
+  ParticleIndexes get_density_particle_indexes() const { return density_ps_; }
+
+  //! Get the model particles that the slope term acts on
+  /** This is all model particles, unless backbone_slope was set
+      in the constructor. */
+  ParticleIndexes get_slope_particle_indexes() const { return slope_ps_; }
+
+  //! Get the particle used to modulate the uncertainty
+  ParticleIndex get_global_sigma_particle_index() const {
+    return global_sigma_;
+  }
+
+  //! Get the cutoff for model-model interactions
+  double get_model_cutoff_distance() const { return model_cutoff_dist_; }
+
+  //! Get the cutoff for model-density interactions
+  double get_density_cutoff_distance() const { return density_cutoff_dist_; }
+
+  //! Get the precalculated overlap of each density particle with the density
+  /** The overlap of each density particle with all density particles
+      (including itself) is returned, in the same order as
+      get_density_particle_indexes().
+      \see compute_initial_scores() */
+  Floats get_density_self_scores() const;
+
+  //! Get the precalculated constant term in the score
+  /** This term depends only on the density GMM.
+      \see compute_initial_scores() */
+  double get_constant_score_term() const { return cached_score_term_; }
+
 
   virtual double
     unprotected_evaluate(IMP::DerivativeAccumulator *accum) const override;
